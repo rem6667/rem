@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ 告白</title>
+    <style>
+        :root {
+            --bg-deep: #060d1f;
+            --blue-glow: #3a7bd5;
+            --blue-light: #6db3f2;
+            --text-color: #e0ecff;
+            --heart-red: #ff2d55;
+            --heart-bright: #ff4d6a;
+            --golden: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            background: #060d1f;
+            font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            cursor: default;
+            position: relative;
+        }
+
+        /* ========== 星空 Canvas ========== */
+        #starCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ========== 爱心爆炸 Canvas ========== */
+        #heartCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        #heartCanvas.active {
+            opacity: 1;
+        }
+
+        /* ========== 光晕层 ========== */
+        .aura-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .aura-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            animation: auraBreathe 8s ease-in-out infinite;
+        }
+        .aura-glow:nth-child(1) {
+            width: 55vw;
+            height: 55vw;
+            max-width: 600px;
+            max-height: 600px;
+            background: radial-gradient(circle, rgba(58, 123, 213, 0.7) 0%, rgba(30, 70, 140, 0.3) 40%, transparent 70%);
+            top: 15%;
+            left: 25%;
+            animation-delay: 0s;
+        }
+        .aura-glow:nth-child(2) {
+            width: 40vw;
+            height: 40vw;
+            max-width: 450px;
+            max-height: 450px;
+            background: radial-gradient(circle, rgba(90, 160, 230, 0.55) 0%, rgba(40, 80, 160, 0.25) 40%, transparent 70%);
+            top: 45%;
+            left: 55%;
+            animation-delay: -3.5s;
+        }
+        .aura-glow:nth-child(3) {
+            width: 35vw;
+            height: 35vw;
+            max-width: 380px;
+            max-height: 380px;
+            background: radial-gradient(circle, rgba(110, 180, 240, 0.5) 0%, rgba(50, 100, 180, 0.2) 40%, transparent 70%);
+            top: 55%;
+            left: 10%;
+            animation-delay: -6s;
+        }
+
+        @keyframes auraBreathe {
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            30% {
+                opacity: 0.5;
+                transform: scale(1.15);
+            }
+            60% {
+                opacity: 0.25;
+                transform: scale(0.9);
+            }
+            85% {
+                opacity: 0.45;
+                transform: scale(1.08);
+            }
+        }
+
+        /* ========== 萤火虫光点 ========== */
+        .firefly {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            box-shadow: 0 0 12px 4px rgba(160, 210, 255, 0.7), 0 0 30px 10px rgba(120, 180, 240, 0.4), 0 0 60px 20px rgba(80, 150, 220, 0.25);
+            background: rgba(210, 235, 255, 0.9);
+            animation: fireflyFloat var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+        }
+        .firefly:nth-child(1) {
+            width: 6px;
+            height: 6px;
+            top: 18%;
+            left: 22%;
+            --duration: 7s;
+            --delay: 0s;
+        }
+        .firefly:nth-child(2) {
+            width: 5px;
+            height: 5px;
+            top: 32%;
+            left: 68%;
+            --duration: 9s;
+            --delay: -2s;
+        }
+        .firefly:nth-child(3) {
+            width: 7px;
+            height: 7px;
+            top: 60%;
+            left: 30%;
+            --duration: 8s;
+            --delay: -4.5s;
+        }
+        .firefly:nth-child(4) {
+            width: 4px;
+            height: 4px;
+            top: 22%;
+            left: 78%;
+            --duration: 10s;
+            --delay: -6s;
+        }
+        .firefly:nth-child(5) {
+            width: 6px;
+            height: 6px;
+            top: 70%;
+            left: 60%;
+            --duration: 7.5s;
+            --delay: -1.5s;
+        }
+        .firefly:nth-child(6) {
+            width: 5px;
+            height: 5px;
+            top: 48%;
+            left: 14%;
+            --duration: 9.5s;
+            --delay: -3.8s;
+        }
+        .firefly:nth-child(7) {
+            width: 6px;
+            height: 6px;
+            top: 75%;
+            left: 82%;
+            --duration: 8.5s;
+            --delay: -5.2s;
+        }
+
+        @keyframes fireflyFloat {
+            0%,
+            100% {
+                opacity: 0;
+                transform: translate(0, 0) scale(0.6);
+            }
+            8% {
+                opacity: 0.8;
+                transform: translate(30px, -25px) scale(1.2);
+            }
+            20% {
+                opacity: 0.3;
+                transform: translate(-20px, -50px) scale(0.7);
+            }
+            35% {
+                opacity: 0.85;
+                transform: translate(45px, -15px) scale(1.3);
+            }
+            50% {
+                opacity: 0.2;
+                transform: translate(-35px, -60px) scale(0.5);
+            }
+            65% {
+                opacity: 0.7;
+                transform: translate(15px, -35px) scale(1.1);
+            }
+            78% {
+                opacity: 0.15;
+                transform: translate(-40px, -20px) scale(0.55);
+            }
+            90% {
+                opacity: 0.5;
+                transform: translate(25px, -45px) scale(0.9);
+            }
+        }
+
+        /* ========== 内容层 ========== */
+        #contentLayer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            transition: opacity 0.7s ease;
+        }
+        #contentLayer.fading-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #contentLayer>* {
+            pointer-events: auto;
+        }
+
+        /* ========== 初始按钮 ========== */
+        .btn-initial {
+            width: clamp(100px, 18vw, 140px);
+            height: clamp(100px, 18vw, 140px);
+            border-radius: 50%;
+            border: 2px solid rgba(180, 210, 255, 0.6);
+            background: rgba(30, 50, 90, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #d0e4ff;
+            font-size: clamp(1rem, 2.2vw, 1.3rem);
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            position: relative;
+            animation: btnBreathe 3s ease-in-out infinite;
+            transition: all 0.35s ease;
+            box-shadow:
+                0 0 25px rgba(100, 160, 230, 0.55),
+                0 0 55px rgba(70, 130, 210, 0.35),
+                0 0 90px rgba(50, 110, 190, 0.2),
+                inset 0 0 20px rgba(140, 200, 255, 0.15);
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+        .btn-initial:hover {
+            box-shadow:
+                0 0 35px rgba(130, 190, 250, 0.7),
+                0 0 70px rgba(90, 150, 230, 0.5),
+                0 0 110px rgba(60, 120, 200, 0.35),
+                inset 0 0 30px rgba(160, 215, 255, 0.25);
+            border-color: rgba(200, 225, 255, 0.85);
+            transform: scale(1.06);
+        }
+        .btn-initial:active {
+            transform: scale(0.94);
+            transition: transform 0.1s ease;
+        }
+
+        @keyframes btnBreathe {
+            0%,
+            100% {
+                box-shadow: 0 0 25px rgba(100, 160, 230, 0.55), 0 0 55px rgba(70, 130, 210, 0.35), 0 0 90px rgba(50, 110, 190, 0.2), inset 0 0 20px rgba(140, 200, 255, 0.15);
+                transform: scale(1);
+            }
+            40% {
+                box-shadow: 0 0 40px rgba(140, 200, 250, 0.75), 0 0 80px rgba(100, 160, 230, 0.55), 0 0 130px rgba(70, 140, 210, 0.35), inset 0 0 35px rgba(180, 225, 255, 0.3);
+                transform: scale(1.04);
+            }
+            70% {
+                box-shadow: 0 0 20px rgba(80, 140, 210, 0.4), 0 0 40px rgba(50, 100, 180, 0.25), 0 0 65px rgba(35, 80, 150, 0.15), inset 0 0 12px rgba(100, 160, 220, 0.1);
+                transform: scale(0.97);
+            }
+        }
+
+        /* ========== 消息文字容器 ========== */
+        .message-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(0.5rem, 1.5vh, 1rem);
+            text-align: center;
+            padding: 1.5rem;
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+            pointer-events: none;
+        }
+        .message-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .message-line {
+            color: #e0ecff;
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            text-shadow: 0 0 18px rgba(150, 200, 240, 0.5), 0 0 40px rgba(100, 160, 220, 0.3);
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .message-line.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .message-line.name-line {
+            font-size: clamp(1.3rem, 3vw, 1.9rem);
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 0 0 22px rgba(180, 215, 250, 0.6), 0 0 50px rgba(120, 180, 235, 0.4), 0 0 80px rgba(80, 150, 220, 0.25);
+        }
+
+        /* ========== 选项按钮容器 ========== */
+        .options-container {
+            display: flex;
+            gap: clamp(1.5rem, 5vw, 3.5rem);
+            align-items: center;
+            justify-content: center;
+            margin-top: clamp(0.8rem, 2vh, 1.8rem);
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            pointer-events: none;
+            flex-wrap: wrap;
+        }
+        .options-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* ========== 选项按钮 ========== */
+        .btn-option {
+            padding: clamp(0.7rem, 1.5vh, 1rem) clamp(2rem, 4vw, 3rem);
+            border-radius: 50px;
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            border: 2px solid rgba(180, 210, 240, 0.5);
+            background: rgba(25, 45, 80, 0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: #d0e4ff;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            position: relative;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            white-space: nowrap;
+            min-width: 100px;
+            text-align: center;
+        }
+        .btn-yes {
+            box-shadow: 0 0 20px rgba(90, 160, 230, 0.45), 0 0 45px rgba(60, 130, 200, 0.25);
+        }
+        .btn-yes:hover {
+            box-shadow: 0 0 30px rgba(130, 200, 250, 0.65), 0 0 60px rgba(80, 160, 230, 0.45), 0 0 90px rgba(50, 120, 200, 0.3);
+            border-color: rgba(200, 230, 255, 0.8);
+            color: #fff;
+        }
+        .btn-no {
+            box-shadow: 0 0 14px rgba(100, 140, 200, 0.35), 0 0 30px rgba(70, 110, 170, 0.2);
+        }
+        .btn-no:hover {
+            box-shadow: 0 0 22px rgba(120, 170, 220, 0.5), 0 0 45px rgba(80, 130, 190, 0.3);
+            border-color: rgba(180, 210, 240, 0.7);
+            color: #e8f0ff;
+        }
+        .btn-option:active {
+            transition: transform 0.08s ease;
+        }
+
+        /* 不可以按钮缩小状态 */
+        .btn-no.shrinking {
+            transform: scale(var(--no-scale, 1));
+            opacity: var(--no-opacity, 1);
+            filter: brightness(var(--no-brightness, 1));
+            border-color: rgba(140, 160, 200, var(--no-border-alpha, 0.5));
+            box-shadow: 0 0 8px rgba(80, 110, 160, 0.2), 0 0 16px rgba(50, 80, 130, 0.12);
+            pointer-events: auto;
+            cursor: pointer;
+        }
+        .btn-no.shrinking:hover {
+            box-shadow: 0 0 10px rgba(90, 120, 170, 0.3), 0 0 20px rgba(60, 90, 140, 0.18);
+        }
+
+        /* 可以按钮放大状态 */
+        .btn-yes.growing {
+            transform: scale(var(--yes-scale, 1));
+            box-shadow: 0 0 var(--yes-glow-1, 20px) rgba(130, 200, 250, var(--yes-glow-alpha, 0.5)),
+                0 0 var(--yes-glow-2, 45px) rgba(90, 170, 240, var(--yes-glow-alpha-2, 0.35)),
+                0 0 var(--yes-glow-3, 75px) rgba(60, 140, 220, var(--yes-glow-alpha-3, 0.2));
+            border-color: rgba(210, 235, 255, var(--yes-border-alpha, 0.7));
+            color: #fff;
+            font-weight: 600;
+            animation: yesPulse 0.6s ease-out;
+        }
+        .btn-yes.growing:hover {
+            box-shadow: 0 0 var(--yes-glow-1-hover, 38px) rgba(160, 220, 255, 0.8),
+                0 0 var(--yes-glow-2-hover, 70px) rgba(110, 190, 250, 0.6),
+                0 0 var(--yes-glow-3-hover, 110px) rgba(70, 150, 230, 0.4);
+            transform: scale(calc(var(--yes-scale, 1) * 1.05));
+        }
+
+        @keyframes yesPulse {
+            0% {
+                transform: scale(calc(var(--yes-scale, 1) * 1.12));
+            }
+            100% {
+                transform: scale(var(--yes-scale, 1));
+            }
+        }
+
+        /* ========== 碎片粒子 ========== */
+        .fragment {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+            border-radius: 50%;
+            background: rgba(160, 190, 220, 0.8);
+            box-shadow: 0 0 6px 2px rgba(140, 180, 220, 0.5);
+            animation: fragmentFly 0.7s ease-out forwards;
+        }
+        @keyframes fragmentFly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            70% {
+                opacity: 0.3;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--fx), var(--fy)) scale(0);
+            }
+        }
+
+        /* ========== 响应式调整 ========== */
+        @media (max-width: 600px) {
+            .options-container {
+                gap: 1.2rem;
+            }
+            .btn-option {
+                padding: 0.6rem 1.8rem;
+                font-size: 1rem;
+                min-width: 85px;
+            }
+            .btn-initial {
+                width: 110px;
+                height: 110px;
+                font-size: 1.1rem;
+            }
+            .message-line {
+                font-size: 1rem;
+            }
+            .message-line.name-line {
+                font-size: 1.2rem;
+            }
+        }
+        @media (max-width: 380px) {
+            .options-container {
+                gap: 0.8rem;
+                flex-direction: column;
+            }
+            .btn-option {
+                padding: 0.55rem 1.6rem;
+                font-size: 0.95rem;
+            }
+            .btn-initial {
+                width: 95px;
+                height: 95px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 星空背景 -->
+    <canvas id="starCanvas" aria-hidden="true"></canvas>
+
+    <!-- 爱心爆炸层 -->
+    <canvas id="heartCanvas" aria-hidden="true"></canvas>
+
+    <!-- 光晕层 -->
+    <div class="aura-layer" aria-hidden="true">
+        <div class="aura-glow"></div>
+        <div class="aura-glow"></div>
+        <div class="aura-glow"></div>
+    </div>
+
+    <!-- 萤火虫光点 -->
+    <div class="firefly" aria-hidden="true"></div>
+    <div class="firefly" aria-hidden="true"></div>
+    <div class="firefly" aria-hidden="true"></div>
+    <div class="firefly" aria-hidden="true"></div>
+    <div class="firefly" aria-hidden="true"></div>
+    <div class="firefly" aria-hidden="true"></div>
+    <div class="firefly" aria-hidden="true"></div>
+
+    <!-- 内容层 -->
+    <div id="contentLayer">
+        <!-- 初始按钮 -->
+        <button class="btn-initial" id="btnInitial" aria-label="点一下开始">点一下</button>
+
+        <!-- 消息文字 -->
+        <div class="message-container" id="messageContainer">
+            <span class="message-line name-line" id="msgLine1">李浩，</span>
+            <span class="message-line" id="msgLine2">其实我喜欢你很久了，</span>
+            <span class="message-line" id="msgLine3">可以让我干涉你的人生吗？</span>
+        </div>
+
+        <!-- 选项按钮 -->
+        <div class="options-container" id="optionsContainer">
+            <button class="btn-option btn-yes" id="btnYes">可以</button>
+            <button class="btn-option btn-no" id="btnNo">不可以</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ==================== DOM 引用 ====================
+            const starCanvas = document.getElementById('starCanvas');
+            const starCtx = starCanvas.getContext('2d');
+            const heartCanvas = document.getElementById('heartCanvas');
+            const heartCtx = heartCanvas.getContext('2d');
+            const contentLayer = document.getElementById('contentLayer');
+            const btnInitial = document.getElementById('btnInitial');
+            const messageContainer = document.getElementById('messageContainer');
+            const msgLine1 = document.getElementById('msgLine1');
+            const msgLine2 = document.getElementById('msgLine2');
+            const msgLine3 = document.getElementById('msgLine3');
+            const optionsContainer = document.getElementById('optionsContainer');
+            const btnYes = document.getElementById('btnYes');
+            const btnNo = document.getElementById('btnNo');
+
+            // ==================== 状态变量 ====================
+            let appState = 'initial'; // 'initial' | 'message' | 'options' | 'explosion'
+            let noClickCount = 0;
+            let heartExplosionActive = false;
+            let hearts = [];
+            const MAX_HEARTS = 90;
+            const HEARTS_PER_BURST = 55; // 初始爆发爱心数量
+            let heartSpawnTimer = 0;
+            const HEART_SPAWN_INTERVAL = 0.06; // 爆发间隔（秒）
+            let heartSpawnQueue = 0;
+            let heartSustainSpawn = 0;
+            const SUSTAIN_SPAWN_RATE = 10; // 持续生成速率（每秒）
+            let lastTime = performance.now();
+            let explosionStartTime = 0;
+            const EXPLOSION_DURATION = 4.5; // 爆炸总持续时间（秒）
+
+            // ==================== Canvas 尺寸调整 ====================
+            function resizeCanvases() {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                // 星空 Canvas
+                if (starCanvas.width !== w * dpr || starCanvas.height !== h * dpr) {
+                    starCanvas.width = w * dpr;
+                    starCanvas.height = h * dpr;
+                    starCanvas.style.width = w + 'px';
+                    starCanvas.style.height = h + 'px';
+                    starCtx.setTransform(1, 0, 0, 1, 0, 0);
+                    starCtx.scale(dpr, dpr);
+                }
+
+                // 爱心 Canvas
+                if (heartCanvas.width !== w * dpr || heartCanvas.height !== h * dpr) {
+                    heartCanvas.width = w * dpr;
+                    heartCanvas.height = h * dpr;
+                    heartCanvas.style.width = w + 'px';
+                    heartCanvas.style.height = h + 'px';
+                    heartCtx.setTransform(1, 0, 0, 1, 0, 0);
+                    heartCtx.scale(dpr, dpr);
+                }
+            }
+            resizeCanvases();
+            window.addEventListener('resize', () => {
+                resizeCanvases();
+                initStars();
+            });
+            window.addEventListener('orientationchange', () => {
+                setTimeout(() => {
+                    resizeCanvases();
+                    initStars();
+                }, 300);
+            });
+
+            // ==================== 星空系统 ====================
+            let stars = [];
+            const STAR_COUNT = 180;
+
+            function initStars() {
+                stars = [];
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                for (let i = 0; i < STAR_COUNT; i++) {
+                    const depth = Math.random(); // 0=远, 1=近
+                    stars.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        radius: 0.4 + depth * 2.2,
+                        baseAlpha: 0.25 + depth * 0.65,
+                        alpha: 0,
+                        twinkleSpeed: 0.3 + Math.random() * 2.5,
+                        twinkleOffset: Math.random() * Math.PI * 2,
+                        depth: depth,
+                        hue: 200 + Math.random() * 40, // 蓝到青色调
+                    });
+                }
+                // 按深度排序（远的先画）
+                stars.sort((a, b) => a.depth - b.depth);
+            }
+            initStars();
+
+            function updateStars(time) {
+                for (const star of stars) {
+                    const raw = Math.sin(time * star.twinkleSpeed + star.twinkleOffset);
+                    star.alpha = star.baseAlpha * (0.45 + 0.55 * ((raw + 1) / 2));
+                }
+            }
+
+            function drawStars(ctx, w, h) {
+                ctx.clearRect(0, 0, w, h);
+                for (const star of stars) {
+                    if (star.alpha < 0.03) continue;
+                    ctx.beginPath();
+                    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `hsla(${star.hue}, 70%, 75%, ${star.alpha})`;
+                    ctx.fill();
+                    // 亮星加光晕
+                    if (star.depth > 0.6 && star.alpha > 0.55) {
+                        ctx.beginPath();
+                        ctx.arc(star.x, star.y, star.radius * 3.5, 0, Math.PI * 2);
+                        ctx.fillStyle = `hsla(${star.hue}, 60%, 70%, ${star.alpha * 0.2})`;
+                        ctx.fill();
+                    }
+                }
+            }
+
+            // ==================== 流星系统 ====================
+            let shootingStars = [];
+
+            function spawnShootingStar(w, h) {
+                if (Math.random() < 0.003) { // 每帧约0.3%概率
+                    const startX = Math.random() * w * 0.8;
+                    const startY = Math.random() * h * 0.5;
+                    const angle = -0.3 - Math.random() * 0.7; // 向下倾斜
+                    const speed = 500 + Math.random() * 700;
+                    shootingStars.push({
+                        x: startX,
+                        y: startY,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        life: 0,
+                        maxLife: 0.6 + Math.random() * 0.9,
+                        trail: [],
+                        maxTrail: 18 + Math.floor(Math.random() * 25),
+                    });
+                }
+            }
+
+            function updateShootingStars(dt, w, h) {
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const ss = shootingStars[i];
+                    ss.life += dt;
+                    ss.x += ss.vx * dt;
+                    ss.y += ss.vy * dt;
+                    ss.trail.unshift({ x: ss.x, y: ss.y });
+                    if (ss.trail.length > ss.maxTrail) ss.trail.pop();
+                    if (ss.life > ss.maxLife || ss.x < -100 || ss.x > w + 100 || ss.y > h + 100 || ss.y < -100) {
+                        shootingStars.splice(i, 1);
+                    }
+                }
+            }
+
+            function drawShootingStars(ctx) {
+                for (const ss of shootingStars) {
+                    if (ss.trail.length < 2) continue;
+                    const alphaRatio = 1 - (ss.life / ss.maxLife);
+                    const baseAlpha = alphaRatio < 0.15 ?
+                        alphaRatio / 0.15 :
+                        (1 - (alphaRatio - 0.15) / 0.85) * 0.9 + 0.1;
+                    for (let i = 0; i < ss.trail.length - 1; i++) {
+                        const t = i / ss.trail.length;
+                        const alpha = baseAlpha * (1 - t) * 0.8;
+                        const width = (1 - t) * 2.5;
+                        ctx.beginPath();
+                        ctx.moveTo(ss.trail[i].x, ss.trail[i].y);
+                        ctx.lineTo(ss.trail[i + 1].x, ss.trail[i + 1].y);
+                        ctx.strokeStyle = `rgba(200,225,255,${alpha})`;
+                        ctx.lineWidth = width;
+                        ctx.lineCap = 'round';
+                        ctx.stroke();
+                    }
+                    // 头部亮点
+                    if (ss.trail.length > 0) {
+                        const head = ss.trail[0];
+                        ctx.beginPath();
+                        ctx.arc(head.x, head.y, 2.5, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(240,248,255,${baseAlpha})`;
+                        ctx.fill();
+                        ctx.beginPath();
+                        ctx.arc(head.x, head.y, 8, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(180,215,245,${baseAlpha * 0.35})`;
+                        ctx.fill();
+                    }
+                }
+            }
+
+            // ==================== 爱心预渲染 ====================
+            const heartOffscreen = document.createElement('canvas');
+            heartOffscreen.width = 80;
+            heartOffscreen.height = 80;
+            const hOctx = heartOffscreen.getContext('2d');
+
+            function drawHeartPath(ctx, cx, cy, size) {
+                // 心形参数方程（尖端朝下，适合Canvas）
+                const scale = size / 16;
+                ctx.beginPath();
+                const steps = 80;
+                for (let i = 0; i <= steps; i++) {
+                    const t = (i / steps) * Math.PI * 2;
+                    const x = 16 * Math.pow(Math.sin(t), 3);
+                    const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                    const px = cx + x * scale;
+                    const py = cy + y * scale;
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+            }
+
+            // 预渲染红色爱心到离屏canvas
+            function prerenderHeart() {
+                hOctx.clearRect(0, 0, 80, 80);
+                drawHeartPath(hOctx, 40, 42, 48);
+                // 主体红色渐变
+                const grad = hOctx.createRadialGradient(38, 36, 4, 40, 42, 28);
+                grad.addColorStop(0, '#ff5c7a');
+                grad.addColorStop(0.5, '#ff2d55');
+                grad.addColorStop(1, '#c0392b');
+                hOctx.fillStyle = grad;
+                hOctx.fill();
+                // 高光
+                const hlGrad = hOctx.createRadialGradient(34, 32, 2, 38, 36, 14);
+                hlGrad.addColorStop(0, 'rgba(255,255,255,0.5)');
+                hlGrad.addColorStop(0.4, 'rgba(255,200,210,0.2)');
+                hlGrad.addColorStop(1, 'rgba(255,100,130,0)');
+                hOctx.fillStyle = hlGrad;
+                hOctx.fill();
+            }
+            prerenderHeart();
+
+            // ==================== 爱心爆炸系统 ====================
+            function createHeart(w, h) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 120 + Math.random() * 300;
+                const startScale = 0.15 + Math.random() * 0.55;
+                const targetScale = startScale + 0.5 + Math.random() * 1.3;
+                const colors = [
+                    '#ff2d55', '#ff4757', '#e74c3c', '#ff6b81',
+                    '#ff3b5c', '#ff1a40', '#e84353', '#ff5570',
+                    '#ff3355', '#d63031', '#ff5c72', '#ff4460',
+                ];
+                return {
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 60 - Math.random() * 150,
+                    scale: startScale,
+                    targetScale: targetScale,
+                    currentScale: startScale,
+                    opacity: 1,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 400,
+                    life: 0,
+                    maxLife: 1.8 + Math.random() * 2.2,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    phase: 'expanding',
+                    expandDuration: 0.25 + Math.random() * 0.45,
+                };
+            }
+
+            function spawnHeartBurst(w, h, count) {
+                for (let i = 0; i < count; i++) {
+                    if (hearts.length >= MAX_HEARTS) break;
+                    hearts.push(createHeart(w, h));
+                }
+            }
+
+            function updateHearts(dt, w, h) {
+                // 更新现有爱心
+                for (let i = hearts.length - 1; i >= 0; i--) {
+                    const heart = hearts[i];
+                    heart.life += dt;
+                    heart.x += heart.vx * dt;
+                    heart.y += heart.vy * dt;
+                    heart.vy += 40 * dt; // 微重力
+                    heart.rotation += heart.rotationSpeed * dt;
+
+                    if (heart.phase === 'expanding') {
+                        const progress = heart.life / heart.expandDuration;
+                        if (progress >= 1) {
+                            heart.phase = 'shrinking';
+                            heart.currentScale = heart.targetScale;
+                        } else {
+                            // ease-out 膨胀
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            heart.currentScale = heart.scale + (heart.targetScale - heart.scale) * eased;
+                        }
+                    } else {
+                        // 收缩+淡出阶段
+                        const shrinkProgress = (heart.life - heart.expandDuration) / (heart.maxLife - heart.expandDuration);
+                        const clampedProgress = Math.max(0, Math.min(1, shrinkProgress));
+                        heart.currentScale = heart.targetScale * (1 - clampedProgress * 0.85);
+                        heart.opacity = 1 - clampedProgress;
+                    }
+
+                    // 自动销毁
+                    if (heart.life > heart.maxLife ||
+                        heart.opacity < 0.01 ||
+                        heart.x < -120 || heart.x > w + 120 ||
+                        heart.y < -120 || heart.y > h + 120) {
+                        hearts.splice(i, 1);
+                    }
+                }
+
+                // 控制爱心总数
+                while (hearts.length > MAX_HEARTS) {
+                    hearts.shift();
+                }
+            }
+
+            function drawHearts(ctx) {
+                for (const heart of hearts) {
+                    if (heart.opacity < 0.015) continue;
+                    ctx.save();
+                    ctx.globalAlpha = heart.opacity;
+                    ctx.translate(heart.x, heart.y);
+                    ctx.rotate(heart.rotation * Math.PI / 180);
+                    const size = heart.currentScale * 48;
+                    const drawSize = Math.max(size, 3);
+                    // 光晕
+                    if (heart.opacity > 0.3) {
+                        ctx.shadowColor = heart.color;
+                        ctx.shadowBlur = drawSize * 0.55;
+                    }
+                    ctx.drawImage(
+                        heartOffscreen,
+                        -drawSize / 2,
+                        -drawSize / 2,
+                        drawSize,
+                        drawSize
+                    );
+                    ctx.shadowBlur = 0;
+                    ctx.restore();
+                }
+            }
+
+            // ==================== 碎片粒子（点击"不可以"时） ====================
+            function spawnFragments(x, y) {
+                const count = 6 + Math.floor(Math.random() * 6);
+                const fragmentContainer = document.body;
+                for (let i = 0; i < count; i++) {
+                    const frag = document.createElement('div');
+                    frag.className = 'fragment';
+                    const size = 2 + Math.random() * 6;
+                    frag.style.width = size + 'px';
+                    frag.style.height = size + 'px';
+                    frag.style.left = x + 'px';
+                    frag.style.top = y + 'px';
+                    const angle = Math.random() * Math.PI * 2;
+                    const dist = 30 + Math.random() * 80;
+                    frag.style.setProperty('--fx', Math.cos(angle) * dist + 'px');
+                    frag.style.setProperty('--fy', Math.sin(angle) * dist - 20 - Math.random() * 50 + 'px');
+                    frag.style.animationDuration = (0.4 + Math.random() * 0.7) + 's';
+                    fragmentContainer.appendChild(frag);
+                    // 自动清理
+                    frag.addEventListener('animationend', () => {
+                        if (frag.parentNode) frag.parentNode.removeChild(frag);
+                    });
+                    // 兜底清理
+                    setTimeout(() => {
+                        if (frag.parentNode) frag.parentNode.removeChild(frag);
+                    }, 1200);
+                }
+            }
+
+            // ==================== 按钮交互 ====================
+            function updateNoButtonState() {
+                const scales = [1, 0.58, 0.32, 0.16, 0.08];
+                const opacities = [1, 0.7, 0.45, 0.25, 0.14];
+                const brightnesses = [1, 0.75, 0.5, 0.3, 0.18];
+                const borderAlphas = [0.5, 0.35, 0.22, 0.12, 0.06];
+                const idx = Math.min(noClickCount, scales.length - 1);
+                btnNo.style.setProperty('--no-scale', scales[idx]);
+                btnNo.style.setProperty('--no-opacity', opacities[idx]);
+                btnNo.style.setProperty('--no-brightness', brightnesses[idx]);
+                btnNo.style.setProperty('--no-border-alpha', borderAlphas[idx]);
+                if (noClickCount > 0) {
+                    btnNo.classList.add('shrinking');
+                }
+            }
+
+            function updateYesButtonState() {
+                const scales = [1, 1.45, 1.85, 2.2, 2.5];
+                const glow1 = [20, 32, 44, 55, 65];
+                const glow2 = [45, 65, 85, 105, 120];
+                const glow3 = [75, 100, 130, 155, 175];
+                const glowAlpha = [0.45, 0.6, 0.72, 0.82, 0.9];
+                const glowAlpha2 = [0.25, 0.4, 0.52, 0.62, 0.7];
+                const glowAlpha3 = [0.2, 0.3, 0.4, 0.48, 0.55];
+                const borderAlpha = [0.5, 0.65, 0.78, 0.88, 0.95];
+                const idx = Math.min(noClickCount, scales.length - 1);
+                btnYes.style.setProperty('--yes-scale', scales[idx]);
+                btnYes.style.setProperty('--yes-glow-1', glow1[idx] + 'px');
+                btnYes.style.setProperty('--yes-glow-2', glow2[idx] + 'px');
+                btnYes.style.setProperty('--yes-glow-3', glow3[idx] + 'px');
+                btnYes.style.setProperty('--yes-glow-alpha', glowAlpha[idx]);
+                btnYes.style.setProperty('--yes-glow-alpha-2', glowAlpha2[idx]);
+                btnYes.style.setProperty('--yes-glow-alpha-3', glowAlpha3[idx]);
+                btnYes.style.setProperty('--yes-border-alpha', borderAlpha[idx]);
+                btnYes.style.setProperty('--yes-glow-1-hover', (glow1[idx] + 18) + 'px');
+                btnYes.style.setProperty('--yes-glow-2-hover', (glow2[idx] + 25) + 'px');
+                btnYes.style.setProperty('--yes-glow-3-hover', (glow3[idx] + 35) + 'px');
+                if (noClickCount > 0) {
+                    btnYes.classList.add('growing');
+                }
+            }
+
+            btnNo.addEventListener('click', (e) => {
+                if (appState !== 'options') return;
+                noClickCount++;
+                updateNoButtonState();
+                updateYesButtonState();
+                // 碎片效果
+                const rect = btnNo.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                spawnFragments(cx, cy);
+                // 脉冲重置动画
+                btnYes.classList.remove('growing');
+                void btnYes.offsetWidth;
+                btnYes.classList.add('growing');
+                // 如果缩小到极致，给一点视觉反馈
+                if (noClickCount >= 4) {
+                    btnNo.style.cursor = 'default';
+                    btnNo.style.pointerEvents = 'none';
+                    setTimeout(() => {
+                        btnNo.style.pointerEvents = 'auto';
+                        btnNo.style.cursor = 'pointer';
+                    }, 400);
+                }
+            });
+
+            btnYes.addEventListener('click', (e) => {
+                if (appState !== 'options') return;
+                triggerExplosion();
+            });
+
+            // ==================== 初始按钮点击 ====================
+            btnInitial.addEventListener('click', () => {
+                if (appState !== 'initial') return;
+                appState = 'message';
+                // 按钮消失
+                btnInitial.style.opacity = '0';
+                btnInitial.style.transform = 'scale(0.5)';
+                btnInitial.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    btnInitial.style.display = 'none';
+                }, 400);
+
+                // 文字逐行显示
+                messageContainer.classList.add('visible');
+                const delays = [250, 700, 1200];
+                const lines = [msgLine1, msgLine2, msgLine3];
+                lines.forEach((line, i) => {
+                    setTimeout(() => {
+                        line.classList.add('show');
+                    }, delays[i]);
+                });
+
+                // 选项按钮出现
+                setTimeout(() => {
+                    appState = 'options';
+                    optionsContainer.classList.add('visible');
+                }, 1700);
+            });
+
+            // ==================== 爆炸触发 ====================
+            function triggerExplosion() {
+                if (appState === 'explosion') return;
+                appState = 'explosion';
+                heartExplosionActive = true;
+                explosionStartTime = performance.now() / 1000;
+
+                // 内容淡出
+                contentLayer.classList.add('fading-out');
+                // 爱心Canvas显现
+                heartCanvas.classList.add('active');
+
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+
+                // 初始爆发
+                heartSpawnQueue = HEARTS_PER_BURST;
+                heartSpawnTimer = 0;
+                heartSustainSpawn = 0;
+
+                // 禁用选项按钮
+                btnYes.style.pointerEvents = 'none';
+                btnNo.style.pointerEvents = 'none';
+                btnYes.style.opacity = '0.5';
+                btnNo.style.opacity = '0.5';
+            }
+
+            // ==================== 主循环 ====================
+            function animate(timestamp) {
+                const dt = Math.min((timestamp - lastTime) / 1000, 0.1); // 防止大帧跳跃
+                lastTime = timestamp;
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+
+                // --- 星空 ---
+                updateStars(timestamp / 1000);
+                drawStars(starCtx, w, h);
+                spawnShootingStar(w, h);
+                updateShootingStars(dt, w, h);
+                drawShootingStars(starCtx);
+
+                // --- 爱心爆炸 ---
+                if (heartExplosionActive) {
+                    const elapsedSinceExplosion = timestamp / 1000 - explosionStartTime;
+
+                    // 初始爆发生成
+                    if (heartSpawnQueue > 0) {
+                        heartSpawnTimer += dt;
+                        while (heartSpawnTimer >= HEART_SPAWN_INTERVAL && heartSpawnQueue > 0) {
+                            heartSpawnTimer -= HEART_SPAWN_INTERVAL;
+                            const batchSize = Math.min(8, heartSpawnQueue);
+                            spawnHeartBurst(w, h, batchSize);
+                            heartSpawnQueue -= batchSize;
+                        }
+                    }
+
+                    // 持续生成（在爆炸持续时间内）
+                    if (elapsedSinceExplosion < EXPLOSION_DURATION && heartSpawnQueue <= 0) {
+                        heartSustainSpawn += dt * SUSTAIN_SPAWN_RATE;
+                        while (heartSustainSpawn >= 1 && hearts.length < MAX_HEARTS) {
+                            heartSustainSpawn -= 1;
+                            hearts.push(createHeart(w, h));
+                        }
+                    }
+
+                    // 如果过了爆炸持续时间，停止生成新爱心
+                    if (elapsedSinceExplosion > EXPLOSION_DURATION) {
+                        heartSustainSpawn = 0;
+                    }
+
+                    updateHearts(dt, w, h);
+                    heartCtx.clearRect(0, 0, w, h);
+                    drawHearts(heartCtx);
+
+                    // 如果所有爱心都消失了且过了持续时间，可以停止活跃渲染
+                    if (hearts.length === 0 && elapsedSinceExplosion > EXPLOSION_DURATION + 2) {
+                        heartExplosionActive = false;
+                        heartCanvas.classList.remove('active');
+                        heartCtx.clearRect(0, 0, w, h);
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            // ==================== 启动 ====================
+            lastTime = performance.now();
+            requestAnimationFrame(animate);
+
+            // ==================== 键盘辅助（仅开发调试用，可删除） ====================
+            // 防止误触：空格键也可触发初始按钮
+            document.addEventListener('keydown', (e) => {
+                if (e.key === ' ' || e.code === 'Space') {
+                    if (appState === 'initial') {
+                        e.preventDefault();
+                        btnInitial.click();
+                    }
+                }
+                if (e.key === 'Enter') {
+                    if (appState === 'options') {
+                        e.preventDefault();
+                        btnYes.click();
+                    }
+                }
+            });
+
+            console.log('💙 告白页面已就绪 — 点击发光按钮开始吧。');
+            console.log('   （按空格键也可触发初始按钮，按回车键选择「可以」）');
+        })();
+    </script>
+</body>
+</html>

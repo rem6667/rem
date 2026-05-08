@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>告白</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: radial-gradient(ellipse at center, #0a1029 0%, #050a18 100%);
+            position: relative;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 星空背景 */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+
+        /* 光晕效果 */
+        .glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(50, 100, 255, 0.15) 0%, transparent 70%);
+            animation: breathe 4s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+
+        /* 容器 */
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* 初始按钮 */
+        #startBtn {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e60ff, #4080ff);
+            border: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 0 30px rgba(30, 96, 255, 0.8), 0 0 60px rgba(30, 96, 255, 0.5);
+            animation: pulse 2s infinite ease-in-out;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* 告白文字 */
+        #confessText {
+            font-size: 24px;
+            color: #c0d8ff;
+            line-height: 1.8;
+            text-shadow: 0 0 15px rgba(100, 150, 255, 0.8);
+            opacity: 0;
+            transform: translateY(30px);
+            display: none;
+            white-space: pre-line;
+            margin-bottom: 60px;
+        }
+
+        /* 选项按钮容器 */
+        .btn-group {
+            display: none;
+            gap: 40px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        /* 选项按钮通用样式 */
+        .option-btn {
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(30, 96, 255, 0.5);
+        }
+
+        /* 可以按钮 */
+        #yesBtn {
+            background: linear-gradient(135deg, #ff4080, #ff60a0);
+            color: white;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        /* 不可以按钮 */
+        #noBtn {
+            background: linear-gradient(135deg, #606060, #808080);
+            color: white;
+        }
+
+        /* 爱心容器 */
+        #hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* 爱心样式 */
+        .heart {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: #ff3060;
+            transform: rotate(45deg);
+            animation: heartAnim 1.2s forwards;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: #ff3060;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -15px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: -15px;
+        }
+
+        /* 爱心动画 */
+        @keyframes heartAnim {
+            0% {
+                transform: rotate(45deg) scale(0.5);
+                opacity: 1;
+            }
+            50% {
+                transform: rotate(45deg) scale(1.2);
+                opacity: 0.8;
+            }
+            100% {
+                transform: rotate(45deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* 淡出动画 */
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 星空背景 -->
+    <div class="stars" id="stars"></div>
+    <!-- 中心光晕 -->
+    <div class="glow"></div>
+    <!-- 内容容器 -->
+    <div class="container">
+        <button id="startBtn">点一下</button>
+        <div id="confessText">李浩，
+其实我喜欢你很久了，
+可以让我干涉你的人生吗？</div>
+        <div class="btn-group" id="btnGroup">
+            <button class="option-btn" id="yesBtn">可以</button>
+            <button class="option-btn" id="noBtn">不可以</button>
+        </div>
+    </div>
+    <!-- 爱心容器 -->
+    <div id="hearts"></div>
+
+    <script>
+        // 生成星空背景
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 2 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.animationDelay = `${Math.random() * 3}s`;
+            starsContainer.appendChild(star);
+        }
+
+        // 获取DOM元素
+        const startBtn = document.getElementById('startBtn');
+        const confessText = document.getElementById('confessText');
+        const btnGroup = document.getElementById('btnGroup');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const heartsContainer = document.getElementById('hearts');
+
+        // 初始点击事件
+        startBtn.addEventListener('click', () => {
+            // 按钮消失
+            startBtn.style.display = 'none';
+            
+            // 显示告白文字
+            confessText.style.display = 'block';
+            setTimeout(() => {
+                confessText.style.opacity = '1';
+                confessText.style.transform = 'translateY(0)';
+                confessText.style.transition = 'all 1s ease';
+            }, 100);
+
+            // 显示选项按钮
+            setTimeout(() => {
+                btnGroup.style.display = 'flex';
+            }, 1500);
+        });
+
+        // 不可以按钮 - 被迫选择效果
+        noBtn.addEventListener('click', () => {
+            noBtn.style.transform = 'scale(0.5)';
+            noBtn.style.opacity = '0.5';
+            yesBtn.style.transform = 'scale(1.4)';
+            yesBtn.style.boxShadow = '0 0 40px rgba(255, 64, 128, 0.9)';
+        });
+
+        // 可以按钮 - 爱心爆炸特效
+        yesBtn.addEventListener('click', () => {
+            // 所有内容淡出
+            const container = document.querySelector('.container');
+            container.style.animation = 'fadeOut 1s forwards';
+            
+            // 延迟启动爱心特效
+            setTimeout(() => {
+                container.style.display = 'none';
+                createHeartExplosion();
+            }, 1000);
+        });
+
+        // 爱心爆炸核心逻辑 - 性能优化版
+        let heartCount = 0;
+        const MAX_HEARTS = 80; // 爱心上限，防止卡顿
+
+        function createHeartExplosion() {
+            // 清空容器
+            heartsContainer.innerHTML = '';
+            heartCount = 0;
+
+            // 创建爱心的函数
+            function createHeart() {
+                if (heartCount >= MAX_HEARTS) return;
+                
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // 随机位置（全屏任意位置）
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                
+                // 随机扩散方向
+                const moveX = (Math.random() - 0.5) * 150;
+                const moveY = (Math.random() - 0.5) * 150;
+                
+                heart.style.left = `${x}px`;
+                heart.style.top = `${y}px`;
+                heart.style.transform = `rotate(45deg) translate(0, 0)`;
+                
+                // 移动动画
+                setTimeout(() => {
+                    heart.style.transition = 'all 1.2s ease';
+                    heart.style.transform = `rotate(45deg) translate(${moveX}px, ${moveY}px)`;
+                }, 50);
+                
+                heartsContainer.appendChild(heart);
+                heartCount++;
+                
+                // 自动销毁
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.parentNode.removeChild(heart);
+                        heartCount--;
+                    }
+                }, 1200);
+            }
+
+            // 批量生成爱心
+            const initialHearts = 40;
+            for (let i = 0; i < initialHearts; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+
+            // 持续少量生成
+            const interval = setInterval(createHeart, 100);
+            
+            // 10秒后停止生成，避免无限创建
+            setTimeout(() => {
+                clearInterval(interval);
+            }, 10000);
+        }
+    </script>
+</body>
+</html>
