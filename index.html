@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>给李浩</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif;}
+body{
+  height:100vh;
+  overflow:hidden;
+  background: radial-gradient(circle at 50% 30%, #2b5cff, #0b1a3a 60%, #040a1f);
+  color:#fff;
+}
+
+/* 氛围光 */
+.bg-glow{
+  position:absolute;inset:0;
+  background: radial-gradient(circle at 50% 50%, rgba(100,150,255,0.25), transparent 60%);
+  animation: pulse 6s infinite alternate;
+}
+@keyframes pulse{from{opacity:.4}to{opacity:.85}}
+
+/* 星空 */
+.stars{position:absolute;inset:0}
+.star{position:absolute;width:2px;height:2px;background:#fff;opacity:.8;animation:twinkle 2s infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+
+.container{
+  position:relative;z-index:2;height:100%;
+  display:flex;justify-content:center;align-items:center;flex-direction:column;
+}
+
+.start{
+  width:120px;height:120px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  background: radial-gradient(circle, #ff7aa2, #ff2e63);
+  box-shadow:0 0 40px rgba(255,80,120,.9);
+  animation: breathing 2s infinite;
+}
+@keyframes breathing{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+.text{
+  font-size:2.2em;text-align:center;line-height:1.6;
+  opacity:0;transform:translateY(20px);
+  transition:1.2s ease; text-shadow:0 0 18px rgba(255,150,200,.6);
+}
+.show{opacity:1;transform:translateY(0)}
+
+.choices{margin-top:40px;display:flex;gap:40px}
+button{
+  padding:14px 34px;border:none;border-radius:40px;font-size:1.2em;cursor:pointer;transition:.35s;
+}
+#yes{background:linear-gradient(135deg,#ff7aa2,#ff2e63);color:#fff;box-shadow:0 0 20px rgba(255,80,120,.9)}
+#no{background:rgba(255,255,255,.1);color:#fff}
+
+.hidden{display:none}
+.fade-out{animation:fadeOut 1.6s forwards}
+@keyframes fadeOut{to{opacity:0}}
+
+/* 爱心 */
+.heart{
+  position:absolute;color:#ff2e63;pointer-events:none;will-change:transform,opacity;
+}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="stars" id="stars"></div>
+
+<div class="container" id="container">
+  <div class="start" id="startBtn">点一下</div>
+
+  <div id="content" class="hidden">
+    <div class="text" id="mainText">
+      李浩，<br>
+      其实我喜欢你很久了，<br>
+      可以让我干涉你的人生吗？
+    </div>
+    <div class="choices">
+      <button id="yes">可以</button>
+      <button id="no">不可以</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// 生成星空
+const starsEl = document.getElementById('stars');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'vw';
+  s.style.top=Math.random()*100+'vh';
+  s.style.animationDuration=(Math.random()*2+1)+'s';
+  starsEl.appendChild(s);
+}
+
+const startBtn=document.getElementById('startBtn');
+const content=document.getElementById('content');
+const text=document.getElementById('mainText');
+const yes=document.getElementById('yes');
+const no=document.getElementById('no');
+const container=document.getElementById('container');
+
+startBtn.addEventListener('click',()=>{
+  startBtn.classList.add('hidden');
+  content.classList.remove('hidden');
+  setTimeout(()=>text.classList.add('show'),120);
+});
+
+let noScale=1, yesScale=1;
+no.addEventListener('click',()=>{
+  noScale*=0.7; yesScale*=1.2;
+  no.style.transform=`scale(${noScale})`;
+  yes.style.transform=`scale(${yesScale})`;
+});
+
+let heartsTimer=null;
+
+yes.addEventListener('click',()=>{
+  container.classList.add('fade-out');
+  setTimeout(()=>{
+    container.innerHTML='';
+    startHearts();
+  },1600);
+});
+
+// 性能友好的“全屏爆炸心”
+let currentHearts=0;
+const MAX_HEARTS=120; // 上限
+let spawnPerTick=6;   // 每次生成
+
+function spawnHeart(){
+  if(currentHearts>=MAX_HEARTS) return;
+
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent='❤';
+
+  // 随机起点（全屏）
+  const x = Math.random()*100;
+  const y = Math.random()*100;
+  h.style.left = x+'vw';
+  h.style.top  = y+'vh';
+
+  // 尺寸（更明显但受控）
+  const size = Math.random()*60 + 30; // 30~90
+  h.style.fontSize = size + 'px';
+
+  document.body.appendChild(h);
+  currentHearts++;
+
+  // 随机爆炸方向
+  const dx = (Math.random()-0.5) * 260; // -130~130px
+  const dy = (Math.random()-0.5) * 260;
+
+  const dur = 2200 + Math.random()*1400;
+
+  const anim = h.animate([
+    { transform:'translate(0,0) scale(0.4)', opacity:1 },
+    { transform:`translate(${dx}px, ${dy}px) scale(2.2)`, opacity:0 }
+  ],{ duration: dur, easing:'ease-out' });
+
+  anim.onfinish = () => {
+    h.remove();
+    currentHearts = Math.max(0, currentHearts-1);
+  };
+}
+
+function startHearts(){
+  if(heartsTimer) return;
+  heartsTimer = setInterval(()=>{
+    // 逐渐增强一点点，但不会失控
+    for(let i=0;i<spawnPerTick;i++) spawnHeart();
+    if(spawnPerTick < 12) spawnPerTick += 0.5; // 缓慢增加密度
+  }, 120);
+}
+</script>
+</body>
+</html>
